@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>回声航线 · Echo Atlas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="emblem" aria-hidden="true">◈</span><div><h1>回声航线</h1><span class="en">ECHO ATLAS</span></div></div>
+    <span class="header-rule"></span><span class="mission">深空勘探终端</span>
+    <div class="header-end"><span class="online"><i></i> 系统在线</span><span class="divider"></span><button id="mute" aria-label="切换声音" aria-pressed="false">声音 开</button></div>
+  </header>
+  <main>
+    <section class="viewer" aria-label="飞行视窗">
+      <div class="panel-head"><div><b class="cross">⌖</b> 航行视窗 <small>FLIGHT VIEW</small></div><span class="mono"><i></i> LIVE</span></div>
+      <div id="space">
+        <canvas id="sky" aria-label="星区飞行画面，点击已发现星球可标记，WASD 或方向键驾驶"></canvas>
+        <div class="sector"><small>SECTOR &nbsp;/&nbsp; 07</small><h2>静默星区</h2><div class="sector-line"></div></div>
+        <span class="time mono" id="clock">T+ 00:00</span>
+        <div id="notice" role="status"></div>
+        <button id="near" hidden></button>
+        <button id="catchEcho" hidden><kbd>F</kbd><span id="catchLabel"></span><span aria-hidden="true"> ↗</span></button>
+        <div class="coordinates mono" id="coords"></div><div class="scale mono">0 <span id="ruler"></span> 200 km</div>
+      </div>
+      <div class="signal"><div class="signal-icon">∿</div><div><small>ACOUSTIC FEED</small><strong id="feed">等待首发脉冲</strong></div><canvas id="wave" aria-label="回波波形"></canvas><span class="signal-code mono" id="wavecode">STBY</span></div>
+    </section>
+    <aside>
+      <section class="module"><div class="module-title"><small>TELEMETRY</small><span class="glyph">▥</span></div><h3>能源遥测</h3><div class="power"><b id="energy">100</b><span>%</span></div><div class="battery" id="battery"></div><div class="metric"><span>单次脉冲</span><b>−8 %</b></div></section>
+      <section class="module nav"><div class="module-title"><small>NAVIGATION</small><span class="glyph">⌖</span></div><div class="row"><h3>星区导航</h3><button id="mapOpen" class="text-button">展开 ↗</button></div><canvas id="mini" aria-label="星区缩略图"></canvas><button id="surveyGuide" title="打开测绘星图"></button><div class="metric"><span>航标</span><b id="targetName">未设定</b></div></section>
+      <section class="module journal"><div class="module-title"><small>FIELD JOURNAL</small><span class="glyph">≡</span></div><div class="row"><h3>发现日志</h3><span id="count" class="count">00 / 03</span></div><div id="entries"></div><button id="logOpen" class="journal-link">查阅日志 <span>→</span></button></section>
+    </aside>
+  </main>
+  <footer><div id="keys">按空格，听听黑暗里有什么。</div><span class="terminal mono">EA–07 &nbsp; / &nbsp; EXPLORER</span></footer>
+  <dialog id="dialog"><div class="dialog-top"><small id="dialKicker"></small><button id="close" aria-label="关闭">×</button></div><h2 id="dialTitle"></h2><div id="dialogBody"></div><div id="actions"></div></dialog>
+  <dialog id="mapDialog"><div class="dialog-top"><small>测绘星图 · SURVEY ATLAS</small><button id="mapClose" aria-label="关闭">×</button></div><h2>星图</h2><div id="mapBody"></div><div id="mapActions"></div></dialog>
+  <dialog id="labDialog" class="lab-dialog"><div class="dialog-top"><small id="labKicker">双时航行 · 归声站</small><button id="labClose" aria-label="关闭">×</button></div><h2 id="labTitle">双时航行</h2><p class="lab-goal" id="labGoal"></p><canvas id="labBoard" width="720" height="314" tabindex="0"></canvas><div id="labHint"></div><div id="labActions"></div><div class="lab-controls" id="labControls"></div></dialog>
+  <dialog id="bridgeDialog" class="lab-dialog"><div class="dialog-top"><small>归声站 · 裂隙泊位</small><button id="bridgeClose" aria-label="关闭">×</button></div><h2>最后一座桥</h2><p class="lab-goal">裂隙里没有推力。先在左岸飞出一条轨道，观察橙色虚线预报的离轨方向与滑距。按空格封存，回卷后在紫色航迹旁按 F 上轨。沿轨行进越远，能带入裂隙的动量越大。</p><canvas id="bridgeBoard" width="720" height="268" tabindex="0"></canvas><div id="bridgeHint"></div><div id="bridgeActions"></div><div class="lab-controls">方向键或点击左岸飞行 · 空格封存轨道 · F 上轨 / 提前离轨</div></dialog>
+  <script src="art.js"></script>
+  <script src="echo.js"></script>
+  <script src="prism.js"></script>
+  <script src="bridge.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
